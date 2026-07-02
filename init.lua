@@ -1,6 +1,6 @@
 local lgi = require"lgi"
 local GLib = lgi.require"GLib"
-local Glds = lgi.require"Glds"
+local Glua = lgi.require"Glua"
 
 local Registry = setmetatable(
 	{}, {
@@ -8,7 +8,7 @@ local Registry = setmetatable(
 	}
 )
 
-local Methods = Glds.SourceFuncs()
+local Methods = Glua.SourceFuncs()
 
 function Methods:prepare()
 	local Controller = Registry[self]
@@ -43,7 +43,7 @@ function Methods:dispatch()
 end
 
 local function New(Controller)
-	local Source = Glds.Source(
+	local Source = Glua.Source(
 		Methods,
 		Controller:pollfd()
 	)
@@ -54,7 +54,7 @@ end
 return {
 	New = New;
 	Methods = Methods;
-	Prepare = Glds.main_context_prepare;
-	Query = Glds.main_context_query;
-	Check = Glds.main_context_check;
+	Prepare = Glua.main_context_prepare;
+	Query = Glua.main_context_query;
+	Check = Glua.main_context_check;
 }
